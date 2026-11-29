@@ -99,7 +99,7 @@ const LEVELS=[
  {name:"FİNAL",hint:"Son bölüm! Her şeyini göster.",c:2,d:4,p:1,wind:0,bladder:150,need:26,troll:1,toilet:{x:520,y:GROUND},blocks:[]}
 ];
 
-const ENDLESS_LV={name:"SONSUZLUK",hint:"Bu bölüm hiç bitmez. Kaç tuvalet doldurabilirsin?",endless:1,c:2,d:4,p:1,wind:0,bladder:130,need:10,toilet:{x:520,y:GROUND},blocks:[]};
+const ENDLESS_LV={name:"SONSUZLUK",hint:"Sonsuza kadar rastgele haritalar!",endless:1,c:2,d:4,p:1,wind:0,bladder:130,need:10,toilet:{x:520,y:GROUND},blocks:[]};
 let trollTries=0,jokeDone=false;
 try{trollTries=parseInt(localStorage.getItem('fiskiye_deneme')||'0')||0;jokeDone=localStorage.getItem('fiskiye_saka')==='1'}catch(e){}
 // ---------- STATE ----------
@@ -167,7 +167,8 @@ function loadLevel(i){
   birds=[];for(let j=0;j<(L.birds||0);j++)birds.push({x:Math.random()*W,y:130+Math.random()*210,vx:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.3),ph:Math.random()*6});
   bladder=bladderMax=L.bladder;fill=0;drops=[];parts=[];puddles=[];leaves=[];
   peeing=false;setPee(false);result=null;resultT=0;face='normal';aim=0.75;power=0.6;spawnAcc=0;bannerT=3.2;
-  state='play';hideAll();
+  if(lv.endless)genEndless(0);
+  transT=0;state='play';hideAll();
 }
 const speedOf=()=>7+lv.d*1.4, curSpeed=()=>speedOf()*(0.4+0.75*power), gravOf=()=>0.12+lv.c*0.06;
 const tsc=()=>(lv.t.ow||24)/24;
@@ -227,27 +228,62 @@ function solveLevel(){
   }
   return best<0?null:{a:(ba-20)/100,p:bp/50};
 }
-// Sonsuzluk: her dolan tuvaletten sonra yeni, biraz daha zor bir tuvalet üretir
-function genEndless(n){
-  const R=(a,b)=>a+Math.random()*(b-a);
-  for(let tries=0;tries<14;tries++){
-    const ow=Math.max(15,24-n*0.6),kind=Math.floor(Math.random()*Math.min(4,1+Math.floor(n/2)));
-    let t,blocks=[];
-    if(kind===0)t={x:R(380,720),y:GROUND,ow};
-    else if(kind===1){const cy=R(180,360),cx=R(520,620);blocks=[{x:cx,y:cy,w:860-cx,h:GROUND-cy,t:'cliff'}];t={x:cx+R(70,140),y:cy,ow}}
-    else if(kind===2){const py=R(200,320),px=R(390,600);blocks=[{x:px,y:py,w:130,h:22,t:'plat'}];t={x:px+65,y:py,ow}}
-    else t={x:R(420,600),y:GROUND,ow,mv:{min:380,max:720,sp:R(0.8,1.3+n*0.05)}};
-    if(n>=4&&Math.random()<.4){const wy=R(180,300);blocks.push({x:R(250,340),y:wy,w:36,h:GROUND-wy,t:'wall'})}
-    lv.blocks=blocks.map(b=>({...b,deco:makeDeco(b)}));lv.t=t;if(t.mv)t.off=t.x-t.mv.min;
-    lv.wind=(n>=6&&Math.random()<.5)?R(-0.05,0.03):0;
-    if(n>=8&&Math.random()<.35)lv.t.lid=Math.round(R(110,160));
-    lv.need=10+Math.min(n,15);
-    if(solveLevel())return; // sadece geçilebilir mi diye kontrol eder
-  }
-  lv.blocks=[];lv.t={x:500,y:GROUND,ow:20};lv.wind=0;lv.need=12;
+// SONSUZLUK: her harita dolunca bambaşka, rastgele bir harita üretir (sonsuza kadar)
+const Rn=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(Rn(a,b+1)),pickR=a=>a[Math.floor(Math.random()*a.length)];
+const BASES=['ova','ucurum','platform','kacak','kutu','trambolin','vantilator','asansor','bilardo'];
+function buildBase(m,type,n,ow){
+  if(type==='ova'){m.t={x:Rn(420,720),y:GROUND,ow};m.name='Ova'}
+  else if(type==='kacak'){m.t={x:Rn(420,600),y:GROUND,ow,mv:{min:380,max:720,sp:Rn(0.8,1.2+n*0.04)}};m.name='Kaçak Ova';m.hint.push('Tuvalet kaçıyor')}
+  else if(type==='ucurum'){const cy=Rn(170,360),cx=Rn(500,620);m.blocks.push({x:cx,y:cy,w:860-cx,h:GROUND-cy,t:'cliff'});m.t={x:cx+Rn(60,140),y:cy,ow};m.name='Uçurum'}
+  else if(type==='platform'){const py=Rn(190,320),px=Rn(380,600);m.blocks.push({x:px,y:py,w:Rn(115,150),h:22,t:'plat'});m.t={x:px+60,y:py,ow};m.name='Asma Platform'}
+  else if(type==='kutu'){const bx=Rn(520,600);m.blocks.push({x:bx,y:180,w:24,h:290,t:'wall'},{x:bx+160,y:180,w:24,h:290,t:'wall'},{x:bx-10,y:150,w:205,h:34,t:'rock'});
+    m.t={x:bx+92,y:GROUND,ow:Math.max(ow,20)};m.portals=[{a:{x:Rn(260,420),y:Rn(150,320)},b:{x:bx+92,y:225},r:24,drop:1}];m.name='Kapalı Kutu';m.hint.push('Portaldan geç')}
+  else if(type==='trambolin'){m.c=4;m.d=3;m.noWall=1;const cy=Rn(190,230);m.blocks.push({x:560,y:cy,w:300,h:GROUND-cy,t:'cliff'},{x:Rn(270,330),y:452,w:120,h:18,t:'bounce',k:1.2});
+    m.t={x:Rn(640,700),y:cy,ow:Math.max(ow,20)};m.name='Trambolin Tepesi';m.hint.push('Kırmızı yayı kullan')}
+  else if(type==='vantilator'){m.c=4;m.d=3;m.noWall=1;const cy=Rn(170,220);m.blocks.push({x:560,y:cy,w:300,h:GROUND-cy,t:'cliff'});m.fans=[{x:Rn(360,400),w:120,top:40,f:1.1}];
+    m.t={x:Rn(620,660),y:cy,ow:Math.max(ow,22)};m.name='Rüzgar Kulesi';m.hint.push('Vantilatör yukarı üfler')}
+  else if(type==='asansor'){const px=Rn(520,600),py=Rn(220,300);m.blocks.push({x:px,y:py,w:130,h:20,t:'plat',mv:{ax:'y',amp:Rn(70,110),sp:Rn(0.015,0.03)}});
+    m.t={x:px+60,y:py,ow,ride:m.blocks.length-1};m.name='Asansör';m.hint.push('Tuvalet inip çıkıyor')}
+  else if(type==='bilardo'){m.blocks.push({x:560,y:200,w:160,h:50,t:'rock'},{x:560,y:250,w:30,h:220,t:'wall'},{x:745,y:60,w:22,h:410,t:'bounce'});
+    m.t={x:660,y:GROUND,ow:Math.max(ow,20),flip:1};m.name='Bilardo Masası';m.hint.push('Sağdaki yaya sektir')}
 }
+const MODS=[
+  {name:'Duvarlı',ok:m=>!m.noWall,apply:m=>{const wy=Rn(180,300);m.blocks.push({x:Rn(250,340),y:wy,w:36,h:GROUND-wy,t:'wall'});m.hint.push('Duvar var')}},
+  {name:'Sallantılı',ok:m=>!m.noWall,apply:m=>{m.blocks.push({x:Rn(300,380),y:120,w:40,h:350,t:'wall',mv:{ax:'y',amp:Rn(80,120),sp:Rn(0.02,0.035),ph:Rn(0,6)}});m.hint.push('Duvar inip çıkıyor')}},
+  {name:'Rüzgarlı',apply:m=>{m.wind=Rn(-0.06,0.03);m.gust=Math.random()<.5?Rn(0.01,0.04):0;m.hint.push('Rüzgar var')}},
+  {name:'Köpekli',ok:m=>!m.fans&&!m.blocks.some(b=>b.t==='bounce'&&b.y>400),apply:m=>{m.dog={x:Rn(230,330),y:GROUND};m.hint.push('Köpeği ıslatma')}},
+  {name:'Kuşlu',apply:m=>{m.birds=RI(2,6);m.hint.push('Kuşlar var')}},
+  {name:'Karanlık',apply:m=>{m.dark=1;m.hint.push('Işıklar kapalı')}},
+  {name:'Kapaklı',apply:m=>{m.t.lid=Math.round(Rn(110,170));m.hint.push('Kapak açılıp kapanıyor')}},
+  {name:'Kaykaylı',apply:m=>{m.skate={min:70,max:Rn(180,250),sp:Rn(0.7,1.2)};m.hint.push('Kaykaydasın')}},
+  {name:'Fıskiyeli',apply:m=>{m.p=RI(3,5);m.hint.push('Saçılma yüksek')}}
+];
+function applyMap(m){
+  Object.assign(lv,{c:m.c,d:m.d,p:m.p,wind:m.wind,gust:m.gust,fans:m.fans,portals:m.portals,dog:m.dog,dark:m.dark,skate:m.skate,queue:[],done:[]});
+  lv.blocks=m.blocks.map(b=>({...b,deco:makeDeco(b)}));lv.t=m.t;if(lv.t.mv)lv.t.off=lv.t.x-lv.t.mv.min;
+}
+function genEndless(n){
+  for(let tries=0;tries<30;tries++){
+    const ow=Math.max(15,24-n*0.5);
+    const m={c:2,d:RI(4,5),p:1,wind:0,gust:0,blocks:[],hint:[],fans:null,portals:null,dog:null,birds:0,dark:0,skate:null};
+    const pool=n<2?['ova','ucurum','platform']:n<4?['ova','ucurum','platform','kacak','kutu','trambolin']:BASES;
+    buildBase(m,pickR(pool),n,ow);
+    const nm=Math.min(4,Math.floor(n/3)+(n>0&&Math.random()<.5?1:0)),used=[];
+    for(const mod of MODS.slice().sort(()=>Math.random()-.5)){if(used.length>=nm)break;if(mod.ok&&!mod.ok(m))continue;mod.apply(m);used.push(mod)}
+    applyMap(m);lv.need=10+Math.min(n,12);ORIG.x=origAt(lt);
+    if(solveLevel()){ // sadece geçilebilir mi diye kontrol eder, cevabı göstermez
+      const adj=used.slice(0,2).map(u=>u.name).join(' ');
+      lv.name=`Harita ${n+1}: ${adj?adj+' ':''}${m.name}`;lv.hint=m.hint.length?m.hint.join(' · '):'Isınma turu';
+      birds=[];for(let j=0;j<m.birds;j++)birds.push({x:Math.random()*W,y:130+Math.random()*210,vx:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.3),ph:Math.random()*6});
+      dogHits=0;return;
+    }
+  }
+  applyMap({c:2,d:4,p:1,wind:0,gust:0,blocks:[],t:{x:500,y:GROUND,ow:20},fans:null,portals:null,dog:null,dark:0,skate:null});
+  lv.need=12;lv.name=`Harita ${n+1}: Ova`;lv.hint='Nefeslen';birds=[];dogHits=0;
+}
+let transT=0;
 function nextToilet(){
-  if(lv.endless){endScore++;fill=0;flush();beep(880,.15,'square',.07);bladder=Math.min(bladderMax,bladder+70);genEndless(endScore);return}
+  if(lv.endless){endScore++;fill=0;flush();winTune();bladder=Math.min(bladderMax,bladder+70);drops=[];puddles=[];parts=[];peeing=false;setPee(false);face='happy';genEndless(endScore);transT=1.2;bannerT=3;return}
   const p=toiletAt(lt);
   if(lv.queue.length){
     lv.done.push({x:p.x,y:p.y,ow:lv.t.ow});lv.t={...lv.queue.shift()};if(lv.t.mv)lv.t.off=lv.t.x-lv.t.mv.min;
@@ -296,7 +332,7 @@ function onLose(why){
   failTune();
   if(lv.endless){let rec=0;try{rec=parseInt(localStorage.getItem('fiskiye_rekor')||'0')||0;if(endScore>rec)localStorage.setItem('fiskiye_rekor',String(endScore))}catch(e){}
     const yeni=endScore>rec;
-    showMsg(yeni?'YENİ REKOR! 🏆':'Mesane bitti!','🚽 '+endScore,yeni?`${endScore} tuvalet doldurdun!`:`${endScore} tuvalet doldurdun. Rekorun: ${rec}`,
+    showMsg(yeni?'YENİ REKOR! 🏆':(why==='dog'?'Köpek uyandı!':'Mesane bitti!'),'🗺️ '+endScore,yeni?`${endScore} harita geçtin!`:`${endScore} harita geçtin. Rekorun: ${rec}`,
       [{label:'Tekrar',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
   const failText=why==='dog'?'Köpek uyandı! Hav hav! 🐕':pick(FAIL_TXT);
   if(lv.troll){trollTries++;try{localStorage.setItem('fiskiye_deneme',String(trollTries))}catch(e){}
@@ -365,6 +401,7 @@ function update(dt){
   const k=Math.min(3,dt*60)*TS;
   if(bannerT>0)bannerT-=dt;
   if(btnPress>0)btnPress-=dt;
+  if(transT>0)transT-=dt;
   if(dodgeT>0)dodgeT-=dt;
 
   lt+=k;ORIG.x=origAt(lt);
@@ -571,7 +608,7 @@ function drawAimGuide(){
 }
 
 function drawHUD(){
-  txt(`Bölüm ${lvIdx+1}/${LEVELS.length}: ${lv.name}`,14,22,17);
+  txt(lv.endless?lv.name:`Bölüm ${lvIdx+1}/${LEVELS.length}: ${lv.name}`,14,22,17);
   txt(`Konsantrasyon: ${lv.c}`,14,48,14,'left','#dfe3ff');
   txt(`Menzil: ${lv.d}`,14,68,14,'left','#dfe3ff');
   txt(`Saçılma: ${lv.p}`,14,88,14,'left','#dfe3ff');
@@ -582,7 +619,7 @@ function drawHUD(){
   ctx.fillStyle=bladder/bladderMax<.2?'#ff6b4d':'#ffe14d';ctx.fillRect(72,by-5,130*bladder/bladderMax,10);
   txt('Can: '+'❤'.repeat(lives),14,GROUND+16,15,'left','#ff8b8b');
   if(lv.endless){let rec=0;try{rec=parseInt(localStorage.getItem('fiskiye_rekor')||'0')||0}catch(e){}
-    txt(`Tuvalet: ${endScore} / ∞`,W/2,28,24,'center','#ffe14d');txt(`Rekor: ${Math.max(rec,endScore)}`,W/2,54,14,'center','#dfe3ff')}
+    txt(`Harita ${endScore+1} / ∞`,W/2,28,24,'center','#ffe14d');txt(`Rekor: ${Math.max(rec,endScore)} harita`,W/2,54,14,'center','#dfe3ff')}
 
   // FIŞŞ / DUR button
   const pr=btnPress>0?3:0;
@@ -601,7 +638,7 @@ function drawHUD(){
     const a=Math.min(1,bannerT/0.6);ctx.globalAlpha=a;
     ctx.fillStyle='rgba(15,18,45,.85)';ctx.strokeStyle='#000';ctx.lineWidth=4;
     ctx.beginPath();ctx.roundRect?ctx.roundRect(W/2-230,170,460,92,18):ctx.rect(W/2-230,170,460,92);ctx.fill();ctx.stroke();
-    txt(`Bölüm ${lvIdx+1}: ${lv.name}`,W/2,202,26,'center','#ffe14d');
+    txt(lv.endless?lv.name:`Bölüm ${lvIdx+1}: ${lv.name}`,W/2,202,lv.endless?22:26,'center','#ffe14d');
     txt(lv.hint,W/2,238,16,'center','#fff');
     ctx.globalAlpha=1;
   }
@@ -643,6 +680,7 @@ function render(){
   for(const d of drops){ctx.beginPath();ctx.arc(d.x,d.y,3.3,0,Math.PI*2);ctx.fill();ctx.stroke()}
   ctx.fillStyle='#f5e663';parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.l*2.5);ctx.fillRect(p.x-1.5,p.y-1.5,3,3)});ctx.globalAlpha=1;
 
+  if(transT>0){ctx.fillStyle=`rgba(5,6,18,${Math.min(1,transT/0.8)})`;ctx.fillRect(L,-60,R-L,B+120)}
   drawHUD();
 }
 
