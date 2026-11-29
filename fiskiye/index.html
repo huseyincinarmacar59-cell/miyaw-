@@ -77,25 +77,25 @@ const LEVELS=[
  {name:"Dağ Başı",hint:"Zirvedeki tuvalet. Göğe doğru!",c:1,d:5,p:1,wind:0,bladder:140,need:26,toilet:{x:670,y:190},blocks:[{x:560,y:190,w:300,h:280,t:'cliff'}]},
  {name:"Fırtına",hint:"Duvar + karşı rüzgar.",c:2,d:5,p:2,wind:-0.07,bladder:150,need:28,toilet:{x:600,y:GROUND},blocks:[{x:300,y:190,w:40,h:280,t:'wall'}]},
  {name:"Zor Yol",hint:"Rüzgar, saçılma, kaçan tuvalet.",c:2,d:4,p:2,wind:-0.04,bladder:130,need:30,toilet:{x:500,y:300,mv:{min:440,max:720,sp:1.1}},blocks:[{x:400,y:300,w:370,h:22,t:'plat'}]},
- {name:"Dar Kapı",hint:"Tuvalet küçüldü. Hassas ol.",c:2,d:4,p:1,wind:0,bladder:130,need:28,toilet:{x:600,y:GROUND,ow:18},blocks:[]},
- {name:"Yüksek Duvar",hint:"Göğe at, duvarı aş.",c:2,d:5,p:1,wind:0,bladder:130,need:28,toilet:{x:560,y:GROUND,ow:20},blocks:[{x:300,y:140,w:40,h:330,t:'wall'}]},
- {name:"Esinti",hint:"Rüzgar bir artıyor bir azalıyor!",c:2,d:4,p:1,wind:-0.03,gust:0.04,bladder:130,need:28,toilet:{x:620,y:GROUND,ow:20},blocks:[]},
- {name:"Kayalık Zirve",hint:"Yüksek ve rüzgarlı.",c:2,d:5,p:1,wind:-0.02,bladder:130,need:28,toilet:{x:640,y:170,ow:20},blocks:[{x:540,y:170,w:320,h:300,t:'cliff'}]},
- {name:"Tavan ve Rüzgar",hint:"Düz at, rüzgarı unutma.",c:3,d:5,p:1,wind:-0.03,bladder:130,need:28,toilet:{x:700,y:GROUND,ow:20},blocks:[{x:200,y:-40,w:450,h:250,t:'rock'}]},
- {name:"Kaçak ve Dar",hint:"Hem küçük hem hızlı.",c:2,d:4,p:1,wind:0,bladder:140,need:30,toilet:{x:450,y:GROUND,ow:18,mv:{min:380,max:720,sp:1.6}},blocks:[]},
- {name:"Asma Platform",hint:"Havadaki tuvalet.",c:1,d:4,p:2,wind:-0.02,bladder:130,need:28,toilet:{x:530,y:220,ow:20},blocks:[{x:470,y:220,w:120,h:22,t:'plat'}]},
- {name:"Çifte Duvar",hint:"İki duvarı birden aş.",c:2,d:5,p:1,wind:0,bladder:130,need:28,toilet:{x:630,y:GROUND,ow:20},blocks:[{x:260,y:260,w:36,h:210,t:'wall'},{x:470,y:200,w:36,h:270,t:'wall'}]},
- {name:"Fırtına 2",hint:"Sert ve değişken rüzgar.",c:2,d:5,p:2,wind:-0.08,gust:0.03,bladder:130,need:28,toilet:{x:560,y:GROUND,ow:20},blocks:[]},
- {name:"Tepedeki Kaçak",hint:"Zirvede kaçan tuvalet.",c:2,d:5,p:1,wind:0,bladder:140,need:30,toilet:{x:650,y:230,ow:20,mv:{min:600,max:730,sp:1.2}},blocks:[{x:520,y:230,w:340,h:240,t:'cliff'}]},
- {name:"Mağara",hint:"Tavan alçak, yerde duvar var.",c:3,d:5,p:1,wind:0,bladder:130,need:28,toilet:{x:640,y:GROUND,ow:20},blocks:[{x:180,y:-40,w:500,h:270,t:'rock'},{x:420,y:360,w:40,h:110,t:'wall'}]},
- {name:"Arka Rüzgar",hint:"Rüzgar arkandan itiyor, yakın tut!",c:2,d:4,p:2,wind:0.06,gust:0.04,bladder:130,need:28,toilet:{x:380,y:GROUND,ow:18},blocks:[]},
- {name:"Dar Zirve",hint:"Küçük tuvalet, yüksek kaya.",c:1,d:5,p:1,wind:-0.03,bladder:130,need:28,toilet:{x:690,y:150,ow:16},blocks:[{x:600,y:150,w:260,h:320,t:'cliff'}]},
- {name:"Hızlı Kaçak",hint:"Tuvalet koşuyor!",c:2,d:4,p:2,wind:0,gust:0.03,bladder:140,need:30,toilet:{x:500,y:280,ow:18,mv:{min:420,max:740,sp:2}},blocks:[{x:380,y:280,w:400,h:22,t:'plat'}]},
- {name:"Labirent",hint:"Duvarın üstünden, tavanın altından.",c:2,d:5,p:1,wind:0,bladder:130,need:26,toilet:{x:640,y:GROUND,ow:20},blocks:[{x:280,y:220,w:36,h:250,t:'wall'},{x:380,y:-40,w:300,h:220,t:'rock'}]},
- {name:"Fıskiye Fırtınası",hint:"Saçılma tavan yaptı.",c:2,d:4,p:5,wind:-0.02,gust:0.04,bladder:150,need:28,toilet:{x:600,y:GROUND,ow:22},blocks:[]},
- {name:"Uçan Tuvalet",hint:"Yüksekte ve kaçıyor.",c:1,d:5,p:1,wind:-0.02,bladder:140,need:28,toilet:{x:500,y:200,ow:18,mv:{min:450,max:720,sp:1.3}},blocks:[{x:420,y:200,w:360,h:22,t:'plat'}]},
- {name:"Son Hazırlık",hint:"Duvar, rüzgar, kaçak. Hepsi bir arada.",c:2,d:5,p:2,wind:-0.05,gust:0.03,bladder:140,need:28,toilet:{x:560,y:GROUND,ow:18,mv:{min:500,max:720,sp:1.4}},blocks:[{x:330,y:170,w:40,h:300,t:'wall'}]},
- {name:"Usta İşi",hint:"Dağ, rüzgar, minik tuvalet.",c:1,d:5,p:2,wind:-0.03,gust:0.03,bladder:130,need:26,toilet:{x:690,y:140,ow:16},blocks:[{x:580,y:140,w:280,h:330,t:'cliff'}]},
+ {name:"Trambolin",hint:"Çiş ağır, tuvalet yüksek. Kırmızı yay seni fırlatır!",c:4,d:3,p:1,wind:0,bladder:130,need:24,toilet:{x:660,y:200},blocks:[{x:560,y:200,w:300,h:270,t:'cliff'},{x:300,y:452,w:120,h:18,t:'bounce',k:1.2}]},
+ {name:"Portal",hint:"Turuncu portala gir, mavi portaldan çık!",c:2,d:4,p:1,wind:0,bladder:130,need:24,toilet:{x:660,y:GROUND,ow:22},portals:[{a:{x:330,y:210},b:{x:660,y:225},r:26,drop:1}],blocks:[{x:580,y:180,w:24,h:290,t:'wall'},{x:740,y:180,w:24,h:290,t:'wall'},{x:570,y:150,w:205,h:34,t:'rock'}]},
+ {name:"Sallanan Duvar",hint:"Duvar inip çıkıyor. Zamanlamayı yakala.",c:2,d:5,p:1,wind:0,bladder:130,need:24,toilet:{x:600,y:GROUND,ow:20},blocks:[{x:380,y:120,w:40,h:350,t:'wall',mv:{ax:'y',amp:110,sp:0.025}}]},
+ {name:"Vantilatör",hint:"Çiş ağır! Vantilatör yukarı üfler.",c:4,d:3,p:1,wind:0,bladder:130,need:24,toilet:{x:630,y:180,ow:24},fans:[{x:370,w:120,top:40,f:1.1}],blocks:[{x:560,y:180,w:300,h:290,t:'cliff'}]},
+ {name:"Uyuyan Köpek",hint:"Köpeği ıslatırsan uyanır! 4 damla = biter.",c:2,d:4,p:1,wind:0,bladder:130,need:24,toilet:{x:560,y:GROUND,ow:20},dog:{x:420,y:GROUND},blocks:[{x:300,y:-40,w:330,h:330,t:'rock'}]},
+ {name:"Kaykay",hint:"Kaykaydasın, sen de kayıyorsun!",c:1,d:4,p:1,wind:0,bladder:130,need:24,skate:{min:70,max:260,sp:0.9},toilet:{x:560,y:240,ow:20},blocks:[{x:500,y:240,w:120,h:22,t:'plat'}]},
+ {name:"Karanlık",hint:"Işıklar gitti. Şimşeği bekle!",c:2,d:4,p:1,wind:0,bladder:130,need:24,dark:1,toilet:{x:640,y:GROUND,ow:20},blocks:[{x:380,y:220,w:40,h:250,t:'wall'}]},
+ {name:"Kapaklı Klozet",hint:"Kapak açılıp kapanıyor!",c:2,d:4,p:1,wind:0,bladder:130,need:24,toilet:{x:620,y:GROUND,ow:22,lid:140},blocks:[{x:350,y:260,w:36,h:210,t:'wall'}]},
+ {name:"Kuş Sürüsü",hint:"Kuşlar damlaları kapıyor!",c:2,d:5,p:1,wind:0,bladder:140,need:24,birds:6,toilet:{x:650,y:250,ow:20},blocks:[{x:560,y:250,w:300,h:220,t:'cliff'}]},
+ {name:"İki Tuvalet",hint:"Önce yakındakini, sonra tepedekini doldur.",c:2,d:5,p:1,wind:0,bladder:140,need:16,toilet:{x:430,y:GROUND,ow:20},more:[{x:690,y:260,ow:20}],blocks:[{x:600,y:260,w:260,h:210,t:'cliff'}]},
+ {name:"Bilardo",hint:"Sağdaki yaya çarptır, geri sektir.",c:2,d:5,p:1,wind:0,bladder:140,need:22,toilet:{x:660,y:GROUND,ow:20,flip:1},blocks:[{x:560,y:200,w:160,h:50,t:'rock'},{x:560,y:250,w:30,h:220,t:'wall'},{x:745,y:60,w:22,h:410,t:'bounce'}]},
+ {name:"Portal Labirenti",hint:"Bir portal yukarı, biri seni geri yollar.",c:4,d:4,p:1,wind:0,bladder:130,need:22,toilet:{x:700,y:120,ow:20},portals:[{a:{x:330,y:300},b:{x:560,y:60},r:24},{a:{x:470,y:230},b:{x:140,y:80},r:22}],blocks:[{x:620,y:120,w:240,h:350,t:'cliff'}]},
+ {name:"Gece Kuşları",hint:"Karanlıkta kuşlar var.",c:2,d:4,p:1,wind:0,bladder:140,need:22,dark:1,birds:5,toilet:{x:600,y:GROUND,ow:20},blocks:[]},
+ {name:"Asansör",hint:"Tuvalet asansörde, inip çıkıyor.",c:2,d:5,p:1,wind:0,bladder:130,need:22,toilet:{x:620,y:260,ow:20,ride:0},blocks:[{x:560,y:260,w:130,h:20,t:'plat',mv:{ax:'y',amp:110,sp:0.02}}]},
+ {name:"Fan Tüneli",hint:"İki vantilatör, bir duvar.",c:4,d:3,p:1,wind:0,bladder:130,need:22,toilet:{x:690,y:220,ow:20},fans:[{x:290,w:80,top:150,f:0.9},{x:470,w:80,top:100,f:0.9}],blocks:[{x:400,y:330,w:30,h:140,t:'wall'},{x:600,y:220,w:260,h:250,t:'cliff'}]},
+ {name:"Üç Tuvalet",hint:"Üçünü de sırayla doldur.",c:2,d:5,p:1,wind:0,bladder:150,need:13,toilet:{x:400,y:GROUND,ow:20},more:[{x:560,y:300,ow:20},{x:720,y:180,ow:18}],blocks:[{x:510,y:300,w:100,h:20,t:'plat'},{x:650,y:180,w:210,h:290,t:'cliff'}]},
+ {name:"Kaykaylı Kapak",hint:"Sen kayıyorsun, kapak açılıp kapanıyor.",c:2,d:4,p:1,wind:0,bladder:130,need:22,skate:{min:70,max:220,sp:1.1},toilet:{x:600,y:GROUND,ow:20,lid:120},blocks:[]},
+ {name:"Kör Portal",hint:"Karanlık + portal + kuşlar.",c:2,d:4,p:1,wind:0,bladder:140,need:22,dark:1,birds:3,toilet:{x:660,y:GROUND,ow:22},portals:[{a:{x:330,y:210},b:{x:660,y:225},r:24,drop:1}],blocks:[{x:580,y:180,w:24,h:290,t:'wall'},{x:740,y:180,w:24,h:290,t:'wall'},{x:570,y:150,w:205,h:34,t:'rock'}]},
+ {name:"Usta İşi",hint:"Yay, köpek, kapak. Hepsi bir arada.",c:4,d:3,p:1,wind:0,bladder:130,need:22,dog:{x:480,y:GROUND},toilet:{x:660,y:200,ow:22,lid:120},blocks:[{x:560,y:200,w:300,h:270,t:'cliff'},{x:300,y:452,w:120,h:18,t:'bounce',k:1.2}]},
  {name:"FİNAL",hint:"Son bölüm. Rahat ol, kolay bu.",c:2,d:4,p:1,wind:0,bladder:140,need:26,troll:1,toilet:{x:520,y:GROUND},blocks:[]}
 ];
 
@@ -159,7 +159,10 @@ function makeDeco(b){
 }
 function loadLevel(i){
   lvIdx=i;const L=LEVELS[i];
-  lv={...L,blocks:L.blocks.map(b=>({...b,deco:makeDeco(b)})),t:{...L.toilet,dir:1}};
+  lv={...L,blocks:L.blocks.map(b=>({...b,deco:makeDeco(b)})),t:{...L.toilet},queue:(L.more||[]).map(o=>({...o})),done:[]};
+  if(lv.t.mv)lv.t.off=lv.t.x-lv.t.mv.min;
+  lt=0;dogHits=0;ORIG.x=origAt(0);
+  birds=[];for(let j=0;j<(L.birds||0);j++)birds.push({x:Math.random()*W,y:130+Math.random()*210,vx:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.3),ph:Math.random()*6});
   bladder=bladderMax=L.bladder;fill=0;drops=[];parts=[];puddles=[];leaves=[];
   peeing=false;setPee(false);result=null;resultT=0;face='normal';aim=0.75;power=0.6;spawnAcc=0;bannerT=3.2;
   const sol=solveLevel();if(sol){aim=sol.a;power=sol.p}
@@ -167,23 +170,53 @@ function loadLevel(i){
 }
 const speedOf=()=>7+lv.d*1.4, curSpeed=()=>speedOf()*(0.4+0.75*power), gravOf=()=>0.12+lv.c*0.06;
 const tsc=()=>(lv.t.ow||24)/24;
+let lt=0,dogHits=0,birds=[];
+function tri(v,r){if(r<=0)return 0;const m=2*r,q=((v%m)+m)%m;return q<r?q:m-q}
+function blockAt(b,time){if(!b.mv)return b;const o=b.mv.amp*Math.sin(time*b.mv.sp+(b.mv.ph||0));return{x:b.x+(b.mv.ax==='x'?o:0),y:b.y+(b.mv.ax==='y'?o:0),w:b.w,h:b.h,t:b.t}}
+function toiletAt(time){const t=lv.t;let x=t.x,y=t.y;
+  if(t.mv)x=t.mv.min+tri(t.off+t.mv.sp*time,t.mv.max-t.mv.min);
+  if(t.ride!=null){const b=lv.blocks[t.ride],B=blockAt(b,time);x+=B.x-b.x;y=B.y}
+  return{x,y}}
+function lidOpen(time){const l=lv.t.lid;return !l||((time/l)%1)<0.55}
+function origAt(time){const q=lv.skate;return q?q.min+tri(q.sp*time,q.max-q.min):110}
+function geoAt(time){const p=toiletAt(time),k=tsc();return{x:p.x,y:p.y,cx:p.x,top:p.y-50*k,l:p.x-30*k,r:p.x+30*k,bottom:p.y,openL:p.x-24*k,openR:p.x+24*k,tank:{x:lv.t.flip?p.x-50*k:p.x+26*k,y:p.y-92*k,w:24*k,h:46*k}}}
+function toiletGeo(){return geoAt(lt)}
+// Bir damlayı bir adım ilerletir, ne olduğunu döndürür (oyun ve çözücü aynı fiziği kullanır)
+function stepDrop(d,k,time,wind,g){
+  const px=d.x,py=d.y;
+  d.vy+=g*k;d.vx+=wind*k;
+  if(lv.fans)for(const f of lv.fans)if(d.x>f.x&&d.x<f.x+f.w&&d.y>f.top&&d.y<GROUND)d.vy-=f.f*k;
+  d.x+=d.vx*k;d.y+=d.vy*k;
+  if(d.pt>0)d.pt-=k;
+  if(lv.portals&&!(d.pt>0))for(const P of lv.portals)if(Math.hypot(d.x-P.a.x,d.y-P.a.y)<P.r){
+    d.x=P.b.x;d.y=P.b.y;d.pt=14;if(P.drop){d.vx*=0.12;d.vy=Math.abs(d.vy)*0.3}return 'tp'}
+  const G=geoAt(time);
+  if(py<G.top&&d.y>=G.top&&d.vy>0){const cx=px+(d.x-px)*(G.top-py)/(d.y-py);
+    if(cx>G.openL&&cx<G.openR){d.ex=px;d.ey=py;return lidOpen(time)?'score':'dead'}}
+  if((d.x>G.l&&d.x<G.r&&d.y>G.top&&d.y<G.y)||(d.x>G.tank.x&&d.x<G.tank.x+G.tank.w&&d.y>G.tank.y&&d.y<G.tank.y+G.tank.h)){d.ex=px;d.ey=py;d.top=null;return 'dead'}
+  for(const b of lv.blocks){const B=blockAt(b,time);
+    if(d.x>B.x&&d.x<B.x+B.w&&d.y>B.y&&d.y<B.y+B.h){
+      if(b.t==='bounce'&&(d.nb||0)<6){d.nb=(d.nb||0)+1;
+        if(py<=B.y){d.y=B.y-0.5;d.vy=-Math.abs(d.vy)*(b.k||0.85)}
+        else if(py>=B.y+B.h){d.y=B.y+B.h+0.5;d.vy=Math.abs(d.vy)*0.6}
+        else{d.x=px;d.vx=-d.vx*0.85}
+        return 'bounce'}
+      d.ex=px;d.ey=py;d.top=(py<=B.y&&b.t!=='rock'&&b.t!=='bounce')?B.y:null;return 'dead'}}
+  if(lv.dog){const o=lv.dog;if(d.x>o.x-30&&d.x<o.x+30&&d.y>o.y-28&&d.y<o.y){d.ex=px;d.ey=py;return 'dog'}}
+  if(d.y>=GROUND)return 'ground';
+  if(d.x<-80||d.x>W+150||d.y>H+60)return 'gone';
+  return null;
+}
 // Her bölüm açılırken doğru açıyı ve basıncı bulur (başlangıç noktası = cevap)
 function solveLevel(){
-  const L=lv,k=tsc(),g=gravOf(),wind=L.wind+(L.gust||0)*Math.sin(T*1.3);
+  const g=gravOf(),wind=lv.wind+(lv.gust||0)*Math.sin(T*1.3),t0=lt,ox=origAt(t0);
   const AN=169,PN=51,grid=new Uint8Array(AN*PN);
   for(let ai=0;ai<AN;ai++)for(let pi=0;pi<PN;pi++){
-    const a=(ai-20)/100,pw=pi/50,v=speedOf()*(0.4+0.75*pw);
-    let x=ORIG.x,y=ORIG.y,vx=Math.cos(a)*v,vy=-Math.sin(a)*v,tx=L.t.x,dir=L.t.dir||1;
-    for(let st=0;st<1500;st++){
-      const px=x,py=y;vy+=g*.5;vx+=wind*.5;x+=vx*.5;y+=vy*.5;
-      if(L.t.mv){tx+=L.t.mv.sp*dir*.5;if(tx>L.t.mv.max){tx=L.t.mv.max;dir=-1}if(tx<L.t.mv.min){tx=L.t.mv.min;dir=1}}
-      const ty=L.t.y,top=ty-50*k;
-      if(py<top&&y>=top&&vy>0){const cx=px+(x-px)*(top-py)/(y-py);if(cx>tx-20*k&&cx<tx+20*k){grid[ai*PN+pi]=1;break}}
-      if(x>tx-30*k&&x<tx+30*k&&y>top&&y<ty)break;
-      if(x>tx+26*k&&x<tx+50*k&&y>ty-92*k&&y<ty-46*k)break;
-      let hb=false;for(const b of L.blocks)if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h){hb=true;break}
-      if(hb||y>=GROUND||x>W+150||x<-80)break;
-    }
+    const a=(ai-20)/100,v=speedOf()*(0.4+0.75*pi/50);
+    const d={x:ox,y:ORIG.y,vx:Math.cos(a)*v,vy:-Math.sin(a)*v};
+    for(let st=0;st<1600;st++){const e=stepDrop(d,.5,t0+st*.5,wind,g);
+      if(e==='score'){grid[ai*PN+pi]=1;break}
+      if(e&&e!=='tp'&&e!=='bounce')break}
   }
   let best=-1,ba=0,bp=0;
   for(let ai=0;ai<AN;ai++)for(let pi=0;pi<PN;pi++){
@@ -193,8 +226,14 @@ function solveLevel(){
   }
   return best<0?null:{a:(ba-20)/100,p:bp/50};
 }
-
-function toiletGeo(){const t=lv.t,k=tsc();return{cx:t.x,top:t.y-50*k,l:t.x-30*k,r:t.x+30*k,bottom:t.y,openL:t.x-24*k,openR:t.x+24*k,tank:{x:t.x+26*k,y:t.y-92*k,w:24*k,h:46*k}}}
+function nextToilet(){
+  const p=toiletAt(lt);
+  if(lv.queue.length){
+    lv.done.push({x:p.x,y:p.y,ow:lv.t.ow});lv.t={...lv.queue.shift()};if(lv.t.mv)lv.t.off=lv.t.x-lv.t.mv.min;
+    fill=0;flush();beep(880,.15,'square',.07);
+    const sol=solveLevel();if(sol){aim=sol.a;power=sol.p}
+  }else{result='win';resultT=1.1;peeing=false;setPee(false);face='happy';flush()}
+}
 let curWind=0,dodgeT=0;
 
 // ---------- UI ----------
@@ -233,13 +272,14 @@ function onWin(){
       [{label:'Menü',fn:showMenu},{label:'Tekrar',alt:1,fn:()=>loadLevel(lvIdx)}]);
   }
 }
-function onLose(){
+function onLose(why){
   failTune();
+  const failText=why==='dog'?'Köpek uyandı! Hav hav! 🐕':pick(FAIL_TXT);
   if(lv.troll){showMsg('Az kaldı! 😩','%'+Math.round(fill/lv.need*100),pick(["Bir damla kaldı abi!","Tuvalet son anda kaydı galiba...","Bu sefer kesin olur.","Çok yaklaştın, bir daha!"]),[{label:'Bir daha dene',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
   lives--;
   try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
   if(lives>0){
-    showMsg('Iskaladın!','❤️'.repeat(lives)+'🖤'.repeat(3-lives),pick(FAIL_TXT),
+    showMsg(why==='dog'?'Köpek uyandı!':'Iskaladın!','❤️'.repeat(lives)+'🖤'.repeat(3-lives),failText,
       [{label:'Bir daha dene',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);
   }else{
     showMsg('OYUN BİTTİ','🖤🖤🖤','Canların bitti abi. Bölüm 1\'den baştan!',
@@ -298,8 +338,9 @@ function update(dt){
   if(btnPress>0)btnPress-=dt;
   if(dodgeT>0)dodgeT-=dt;
 
-  const t=lv.t;
-  if(t.mv){t.x+=t.mv.sp*t.dir*k;if(t.x>t.mv.max){t.x=t.mv.max;t.dir=-1}if(t.x<t.mv.min){t.x=t.mv.min;t.dir=1}}
+  lt+=k;ORIG.x=origAt(lt);
+  for(const b of birds){b.x+=b.vx*k;b.y+=Math.sin(lt*0.05+b.ph)*0.6*k;if(b.hit>0)b.hit-=dt;if(b.x<-40)b.x=W+40;if(b.x>W+40)b.x=-40}
+  if(lv.dark&&(T%3.4)<dt)beep(55,.7,'sawtooth',.08,-20);
 
   // spawn
   if(peeing&&bladder>0){
@@ -314,34 +355,23 @@ function update(dt){
   }
 
   curWind=lv.wind+(lv.gust||0)*Math.sin(T*1.3);
-  const g=gravOf(),wind=curWind,geo=toiletGeo();
+  const g=gravOf(),wind=curWind;
   for(let i=drops.length-1;i>=0;i--){
-    const d=drops[i],px=d.x,py=d.y;
-    d.vy+=g*k;d.vx+=wind*k;d.x+=d.vx*k;d.y+=d.vy*k;
-    let dead=false;
-    if(py<geo.top&&d.y>=geo.top&&d.vy>0){
-      const cx=px+(d.x-px)*(geo.top-py)/(d.y-py);
-      if(cx>geo.openL&&cx<geo.openR){
-        dead=true;
-        if(!result&&lv.troll&&fill>=lv.need-2){
-          if(dodgeT<=0){const t=lv.t;t.x+=(d.vx>0?1:-1)*(34+Math.random()*20);t.x=Math.max(300,Math.min(740,t.x));dodgeT=0.5;beep(900,.12,'square',.06,600)}
-          splash(px,py,3);
-        }else if(!result){fill++;plipCount++;if(plipCount%2===0)beep(650+Math.random()*350,.06,'sine',.07,-150);
-          if(fill>=lv.need){result='win';resultT=1.1;peeing=false;setPee(false);face='happy';flush()}}
-      }
-    }
-    if(!dead&&d.x>geo.l&&d.x<geo.r&&d.y>geo.top&&d.y<geo.bottom){dead=true;splash(px,py)}
-    const tk=geo.tank;
-    if(!dead&&d.x>tk.x&&d.x<tk.x+tk.w&&d.y>tk.y&&d.y<tk.y+tk.h){dead=true;splash(px,py)}
-    if(!dead)for(const b of lv.blocks){
-      if(d.x>b.x&&d.x<b.x+b.w&&d.y>b.y&&d.y<b.y+b.h){
-        dead=true;splash(px,py,2);
-        if(py<=b.y&&b.t!=='rock')addPuddle(d.x,b.y);
-        break;
-      }
-    }
-    if(!dead&&d.y>=GROUND){dead=true;splash(d.x,GROUND,2);addPuddle(d.x,GROUND)}
-    if(!dead&&(d.x<-80||d.x>W+120||d.y>H+60))dead=true;
+    const d=drops[i];let e=stepDrop(d,k,lt,wind,g),dead=false;
+    if(!e&&birds.length)for(const b of birds)if(Math.abs(d.x-b.x)<16&&Math.abs(d.y-b.y)<11){e='bird';b.hit=0.4;if(Math.random()<.3)beep(1200,.08,'triangle',.06,-500);break}
+    if(e==='score'){dead=true;
+      if(!result&&lv.troll&&fill>=lv.need-2){
+        if(dodgeT<=0){lv.t.x+=(d.vx>0?1:-1)*(34+Math.random()*20);lv.t.x=Math.max(300,Math.min(740,lv.t.x));dodgeT=0.5;beep(900,.12,'square',.06,600)}
+        splash(d.ex,d.ey,3);
+      }else if(!result){fill++;plipCount++;if(plipCount%2===0)beep(650+Math.random()*350,.06,'sine',.07,-150);
+        if(fill>=lv.need)nextToilet()}
+    }else if(e==='dead'){dead=true;splash(d.ex,d.ey,2);if(d.top!=null)addPuddle(d.x,d.top)}
+    else if(e==='dog'){dead=true;splash(d.ex,d.ey,2);
+      if(!result){dogHits++;beep(220,.15,'square',.08,80);
+        if(dogHits>=4){result='dog';resultT=0.9;peeing=false;setPee(false);face='worried';beep(160,.4,'sawtooth',.12,-60)}}}
+    else if(e==='bird'){dead=true;splash(d.x,d.y,3)}
+    else if(e==='ground'){dead=true;splash(d.x,GROUND,2);addPuddle(d.x,GROUND)}
+    else if(e==='gone')dead=true;
     if(dead){drops[i]=drops[drops.length-1];drops.pop()}
   }
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=.25*k;p.x+=p.vx*k;p.y+=p.vy*k;p.l-=dt*TS;if(p.l<=0)parts.splice(i,1)}
@@ -352,7 +382,7 @@ function update(dt){
   }
 
   if(!result&&bladder<=0&&drops.length===0){result='lose';resultT=0.7;face='sad'}
-  if(result){resultT-=dt;if(resultT<=0){state='msg';result==='win'?onWin():onLose()}}
+  if(result){resultT-=dt;if(resultT<=0){state='msg';result==='win'?onWin():onLose(result)}}
 }
 
 // ---------- DRAW HELPERS ----------
@@ -375,10 +405,15 @@ function bush(x,y){
 }
 
 function drawBlock(b){
+  const B=blockAt(b,lt);
+  ctx.save();ctx.beginPath();ctx.rect(-300,-300,1400,GROUND+300);ctx.clip();
+  ctx.translate(B.x-b.x,B.y-b.y);drawBlockBase(b);ctx.restore();
+}
+function drawBlockBase(b){
   const D=b.deco;
   ctx.save();
   poly(D.pts);
-  const fills={cliff:'#4a3424',wall:'#8a4b3a',rock:'#5b5f73',plat:'#a0703c'};
+  const fills={cliff:'#4a3424',wall:'#8a4b3a',rock:'#5b5f73',plat:'#a0703c',bounce:'#e2453a'};
   ctx.fillStyle=fills[b.t];ctx.fill();
   ctx.save();ctx.clip();
   if(b.t==='cliff'){ctx.fillStyle='rgba(0,0,0,.22)';D.blobs.forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()})}
@@ -388,6 +423,7 @@ function drawBlock(b){
       const o=r%2?b.w/2:0;for(let x=b.x+o;x<b.x+b.w;x+=b.w/2+.01){ctx.beginPath();ctx.moveTo(x,y-16);ctx.lineTo(x,y);ctx.stroke()}}}
   if(b.t==='plat'){ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;for(let x=b.x+30;x<b.x+b.w;x+=30){ctx.beginPath();ctx.moveTo(x,b.y);ctx.lineTo(x,b.y+b.h);ctx.stroke()}}
   if(b.t==='cliff'){ctx.fillStyle='#3c8f2e';ctx.fillRect(b.x-5,b.y-4,b.w+10,14)}
+  if(b.t==='bounce'){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=4;const L=Math.max(b.w,b.h);for(let q=-L;q<L*2;q+=16){ctx.beginPath();ctx.moveTo(b.x+q,b.y+b.h);ctx.lineTo(b.x+q+b.h,b.y);ctx.stroke();if(b.h>b.w){ctx.beginPath();ctx.moveTo(b.x,b.y+q);ctx.lineTo(b.x+b.w,b.y+q-b.w);ctx.stroke()}}}
   ctx.restore();
   poly(D.pts);ctx.strokeStyle='#000';ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.stroke();
   if(b.t==='rock'){ctx.fillStyle='#5b5f73';for(let x=b.x+20;x<b.x+b.w-10;x+=38){ctx.beginPath();ctx.moveTo(x-9,b.y+b.h-1);ctx.lineTo(x,b.y+b.h+18);ctx.lineTo(x+9,b.y+b.h-1);ctx.closePath();ctx.fill();ctx.stroke()}}
@@ -396,25 +432,75 @@ function drawBlock(b){
   if(D.bush)bush(D.bush.x,D.bush.y);
 }
 
-function drawToilet(){
-  const g=toiletGeo(),t=lv.t,k=tsc();
-  ctx.save();ctx.translate(t.x,t.y);ctx.scale(k,k);
+function drawToiletShape(x,y,k,f,open,alpha,hasLid,flip){
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.scale(flip?-k:k,k);
   ctx.strokeStyle='#000';ctx.lineWidth=3.5/k;ctx.lineJoin='round';ctx.fillStyle='#f4f4f4';
+  if(hasLid&&open){ctx.fillStyle='#e6e6e6';ctx.beginPath();ctx.ellipse(-4,-86,24,34,-0.15,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#f4f4f4'}
   ctx.beginPath();ctx.roundRect?ctx.roundRect(26,-92,24,46,5):ctx.rect(26,-92,24,46);ctx.fill();ctx.stroke();
   ctx.fillStyle='#bbb';ctx.fillRect(31,-84,10,4);
   ctx.fillStyle='#f4f4f4';
   ctx.beginPath();ctx.moveTo(-30,-50);ctx.quadraticCurveTo(-28,-18,-14,-14);ctx.lineTo(-17,0);ctx.lineTo(19,0);ctx.lineTo(16,-14);ctx.quadraticCurveTo(28,-18,30,-50);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.beginPath();ctx.ellipse(0,-50,31,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-  const f=Math.min(1,fill/lv.need);
   ctx.fillStyle=lerpCol('#7fc8ff','#ffd92e',f);ctx.beginPath();ctx.ellipse(0,-49,24,5,0,0,Math.PI*2);ctx.fill();
+  if(hasLid&&!open){ctx.fillStyle='#e6e6e6';ctx.beginPath();ctx.ellipse(0,-54,32,9,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
   ctx.restore();
-  const bx=t.x-32,by=g.tank.y-20;
+}
+function drawToilet(){
+  lv.done.forEach(o=>drawToiletShape(o.x,o.y,(o.ow||24)/24,1,true,1,false));
+  lv.queue.forEach((o,i)=>{const q=(o.ow||24)/24;drawToiletShape(o.x,o.y,q,0,true,.35,false);txt(String(lv.done.length+i+2),o.x,o.y-110*q,16,'center','#aab')});
+  const G=toiletGeo(),k=tsc(),f=Math.min(1,fill/lv.need);
+  drawToiletShape(G.x,G.y,k,f,lidOpen(lt),1,!!lv.t.lid,lv.t.flip);
+  const bx=G.x-32,by=G.tank.y-20;
   ctx.fillStyle='#000';ctx.fillRect(bx-2,by-2,68,13);ctx.fillStyle='#333a5c';ctx.fillRect(bx,by,64,9);
   ctx.fillStyle='#ffd92e';ctx.fillRect(bx,by,64*f,9);
-  txt('%'+Math.round(f*100),t.x,by-12,13,'center','#fff');
+  txt('%'+Math.round(f*100)+(lv.queue.length||lv.done.length?`  (${lv.done.length+1}/${lv.done.length+lv.queue.length+1})`:''),G.x,by-12,13,'center','#fff');
+}
+function drawExtras(){
+  if(lv.fans)lv.fans.forEach(f=>{
+    ctx.strokeStyle='rgba(190,230,255,.35)';ctx.lineWidth=2;
+    for(let q=0;q<5;q++){const xx=f.x+8+q*(f.w-16)/4,ph=((lt*3+q*37)%(GROUND-f.top));ctx.beginPath();ctx.moveTo(xx,GROUND-20-ph);ctx.lineTo(xx,GROUND-50-ph);ctx.stroke()}
+    ctx.fillStyle='#8a90a8';ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.fillRect(f.x,GROUND-22,f.w,22);ctx.strokeRect(f.x,GROUND-22,f.w,22);
+    const cx=f.x+f.w/2;ctx.save();ctx.translate(cx,GROUND-11);ctx.rotate(lt*0.4);ctx.fillStyle='#dfe3ff';
+    for(let q=0;q<3;q++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.ellipse(8,0,9,4,0,0,Math.PI*2);ctx.fill();ctx.stroke()}ctx.restore();
+  });
+  if(lv.portals)lv.portals.forEach(P=>{[[P.a,'#ff9a2e'],[P.b,'#3ab0ff']].forEach(([o,c])=>{
+    ctx.save();ctx.translate(o.x,o.y);ctx.rotate(T*3);ctx.strokeStyle='#000';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,P.r,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,P.r,0,Math.PI*2);ctx.stroke();
+    ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,P.r*.55,0,Math.PI*1.3);ctx.stroke();ctx.restore()})});
+  if(lv.dog){const o=lv.dog,awake=dogHits>=4;
+    ctx.fillStyle='#b07a45';ctx.strokeStyle='#000';ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(o.x,o.y-12,30,13,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(o.x+24,o.y-22,12,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#7a5230';ctx.beginPath();ctx.ellipse(o.x+18,o.y-30,5,9,-0.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.lineWidth=2;ctx.beginPath();
+    if(awake){ctx.arc(o.x+27,o.y-25,2.5,0,Math.PI*2);ctx.fillStyle='#000';ctx.fill()}else{ctx.moveTo(o.x+23,o.y-24);ctx.lineTo(o.x+30,o.y-24);ctx.stroke()}
+    if(!awake)txt('z'.repeat(1+Math.floor(T*2)%3),o.x+36,o.y-46,14,'left','#dfe3ff');
+    if(dogHits>0)txt('!'.repeat(dogHits),o.x,o.y-40,16,'center','#ff6b4d');
+  }
+  birds.forEach(b=>{const fl=Math.sin(T*14+b.ph)*6,dir=b.vx>0?1:-1;
+    ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.fillStyle=b.hit>0?'#ffe14d':'#e9e9e9';
+    ctx.beginPath();ctx.moveTo(b.x-12,b.y-fl);ctx.quadraticCurveTo(b.x-5,b.y-4,b.x,b.y);ctx.quadraticCurveTo(b.x+5,b.y-4,b.x+12,b.y-fl);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(b.x,b.y+2,7,5,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffb02e';ctx.beginPath();ctx.moveTo(b.x+dir*6,b.y);ctx.lineTo(b.x+dir*12,b.y+2);ctx.lineTo(b.x+dir*6,b.y+4);ctx.fill()});
+}
+function drawDark(L,R,B){
+  if(!lv.dark)return;
+  const m=T%3.4,fl=m<0.12||(m>0.25&&m<0.33);
+  if(fl){ctx.fillStyle='rgba(220,230,255,.22)';ctx.fillRect(L,-60,R-L,B+120);return}
+  const gr=ctx.createRadialGradient(ORIG.x,ORIG.y-25,40,ORIG.x,ORIG.y-25,175);
+  gr.addColorStop(0,'rgba(3,4,14,0)');gr.addColorStop(1,'rgba(3,4,14,.97)');
+  ctx.fillStyle=gr;ctx.fillRect(L,-60,R-L,B+120);
+  const G=toiletGeo(),k=tsc();ctx.globalAlpha=.22;ctx.strokeStyle='#bfe6ff';ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(G.x,G.top,31*k,8*k,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
 }
 
 function drawGuy(){
+  ctx.save();ctx.translate(ORIG.x-110,0);drawGuyBase();
+  if(lv.skate){ctx.fillStyle='#e2453a';ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect?ctx.roundRect(66,GROUND-10,64,8,4):ctx.rect(66,GROUND-10,64,8);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#333';[78,118].forEach(x=>{ctx.beginPath();ctx.arc(x,GROUND-2,4,0,Math.PI*2);ctx.fill()})}
+  ctx.restore();
+}
+function drawGuyBase(){
   const gy=GROUND,sw=peeing?Math.sin(T*22)*1.3:0,lean=(aim-0.6)*6;
   const hip={x:98,y:gy-68},neck={x:92-lean*.5+sw*.3,y:gy-108},sh={x:neck.x+1,y:neck.y+10};
   limb(hip,{x:82,y:gy-3});limb(hip,{x:114,y:gy-3});
@@ -516,8 +602,10 @@ function render(){
   ctx.fillStyle='rgba(245,225,80,.5)';
   puddles.forEach(p=>{ctx.beginPath();ctx.ellipse(p.x,p.y-1,p.w,Math.min(4,1.5+p.w*.05),0,0,Math.PI*2);ctx.fill()});
 
+  drawExtras();
   drawToilet();
   drawGuy();
+  drawDark(L,R,B);
   drawAimGuide();
 
   ctx.lineWidth=1.2;ctx.strokeStyle='#6b5d00';ctx.fillStyle='#f5e663';
