@@ -137,8 +137,8 @@ function makeDeco(b){
 }
 function loadLevel(i){
   lvIdx=i;const L=LEVELS[i];
-  lv={...L,blocks:L.blocks.map(b=>({...b,deco:makeDeco(b)})),t:{...L.toilet,dir:1}};
-  bladder=bladderMax=L.bladder;fill=0;drops=[];parts=[];puddles=[];leaves=[];
+  lv={...L,need:Math.round(L.need*0.2),blocks:L.blocks.map(b=>({...b,deco:makeDeco(b)})),t:{...L.toilet,dir:1}};
+  bladder=bladderMax=Math.round(L.bladder*0.2);fill=0;drops=[];parts=[];puddles=[];leaves=[];
   peeing=false;setPee(false);result=null;resultT=0;face='normal';aim=0.75;power=0.6;spawnAcc=0;bannerT=3.2;
   state='play';hideAll();
 }
@@ -233,7 +233,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){peeing=fal
 // ---------- UPDATE ----------
 function splash(x,y,n=3){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,l:.35+Math.random()*.2})}
 function addPuddle(x,y){
-  for(const p of puddles){if(Math.abs(p.y-y)<2&&Math.abs(p.x-x)<p.w*.6+6){p.w=Math.min(p.w+0.25,90);return}}
+  for(const p of puddles){if(Math.abs(p.y-y)<2&&Math.abs(p.x-x)<p.w*.6+6){p.w=Math.min(p.w+0.9,90);return}}
   if(puddles.length<80)puddles.push({x,y,w:8});
 }
 function update(dt){
@@ -248,7 +248,7 @@ function update(dt){
 
   // spawn
   if(peeing&&bladder>0){
-    spawnAcc+=2.2*k;
+    spawnAcc+=0.7*k;
     const v0=curSpeed(),p=lv.p;
     while(spawnAcc>=1&&bladder>0){
       spawnAcc--;bladder--;
@@ -267,7 +267,7 @@ function update(dt){
       const cx=px+(d.x-px)*(geo.top-py)/(d.y-py);
       if(cx>geo.openL&&cx<geo.openR){
         dead=true;
-        if(!result){fill++;plipCount++;if(plipCount%5===0)beep(650+Math.random()*350,.06,'sine',.07,-150);
+        if(!result){fill++;plipCount++;if(plipCount%2===0)beep(650+Math.random()*350,.06,'sine',.07,-150);
           if(fill>=lv.need){result='win';resultT=1.1;peeing=false;setPee(false);face='happy';flush()}}
       }
     }
