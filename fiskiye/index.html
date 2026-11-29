@@ -40,6 +40,7 @@ p{margin:6px 0;font-size:17px;line-height:1.35;color:#dfe3ff}
   <p class="small" id="rot" style="display:none">📱↔ Telefonu yan çevirirsen daha rahat oynarsın</p>
   <button class="btn" id="play">Oyna</button>
   <div id="lvls"></div>
+  <button class="btn alt" id="reset" style="font-size:15px;padding:8px 16px;background:#ff8b8b">Sıfırla</button>
 </div></div>
 
 <div id="msg" class="ov"><div class="card">
@@ -311,6 +312,13 @@ function showMsg(title,starStr,text,buttons){
   buttons.forEach(b=>{const e=document.createElement('button');e.className='btn'+(b.alt?' alt':'');e.textContent=b.label;e.onclick=()=>{initAudio();b.fn()};mb.appendChild(e)});
   $('msg').classList.add('on');
 }
+let resetArm=0;
+$('reset').onclick=()=>{
+  if(!resetArm){resetArm=1;$('reset').textContent='Emin misin? Tekrar bas';setTimeout(()=>{resetArm=0;$('reset').textContent='Sıfırla'},3000);return}
+  resetArm=0;jokeDone=false;trollTries=0;
+  try{['fiskiye_saka','fiskiye_deneme','fiskiye_rekor'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  $('reset').textContent='Sıfırlandı ✓';setTimeout(()=>{$('reset').textContent='Sıfırla'},1500);showMenu();
+};
 $('play').onclick=()=>{initAudio();lives=3;loadLevel(Math.min(unlocked,LEVELS.length)-1)};
 
 const WIN_TXT=["Tam isabet abi!","Michael Pee Jordan!","Fıskiye ustası!","Tek damla boşa gitmedi (neredeyse)."];
