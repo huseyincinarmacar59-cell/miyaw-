@@ -96,7 +96,7 @@ const LEVELS=[
  {name:"Kaykaylı Kapak",hint:"Sen kayıyorsun, kapak açılıp kapanıyor.",c:2,d:4,p:1,wind:0,bladder:130,need:22,skate:{min:70,max:220,sp:1.1},toilet:{x:600,y:GROUND,ow:20,lid:120},blocks:[]},
  {name:"Kör Portal",hint:"Karanlık + portal + kuşlar.",c:2,d:4,p:1,wind:0,bladder:140,need:22,dark:1,birds:3,toilet:{x:660,y:GROUND,ow:22},portals:[{a:{x:330,y:210},b:{x:660,y:225},r:24,drop:1}],blocks:[{x:580,y:180,w:24,h:290,t:'wall'},{x:740,y:180,w:24,h:290,t:'wall'},{x:570,y:150,w:205,h:34,t:'rock'}]},
  {name:"Usta İşi",hint:"Yay, köpek, kapak. Hepsi bir arada.",c:4,d:3,p:1,wind:0,bladder:130,need:22,dog:{x:480,y:GROUND},toilet:{x:660,y:200,ow:22,lid:120},blocks:[{x:560,y:200,w:300,h:270,t:'cliff'},{x:300,y:452,w:120,h:18,t:'bounce',k:1.2}]},
- {name:"FİNAL",hint:"Son bölüm. Rahat ol, kolay bu.",c:2,d:4,p:1,wind:0,bladder:140,need:26,troll:1,toilet:{x:520,y:GROUND},blocks:[]}
+ {name:"FİNAL",hint:"Son bölüm! Her şeyini göster.",c:2,d:4,p:1,wind:0,bladder:150,need:26,troll:1,toilet:{x:520,y:GROUND},blocks:[]}
 ];
 
 const ENDLESS_LV={name:"SONSUZLUK",hint:"Bu bölüm hiç bitmez. Kaç tuvalet doldurabilirsin?",endless:1,c:2,d:4,p:1,wind:0,bladder:130,need:10,toilet:{x:520,y:GROUND},blocks:[]};
@@ -308,7 +308,7 @@ function onLose(why){
       winTune();
       showMsg('ŞAKA! 😂','🤡','Bu bölüm hiç bitmiyordu abi, tuvalet bilerek kaçıyordu. Gerçek final şimdi açıldı: SONSUZLUK!',
         [{label:'Sonsuzluğa gir ♾️',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
-    showMsg('Az kaldı! 😩','%'+Math.round(fill/lv.need*100),pick(["Bir damla kaldı abi!","Tuvalet son anda kaydı galiba...","Bu sefer kesin olur.","Çok yaklaştın, bir daha!"]),[{label:'Bir daha dene',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
+    showMsg('Iskaladın!','❤️'.repeat(lives)+'🖤'.repeat(3-lives),'%'+Math.min(99,Math.floor(fill/lv.need*100))+' — '+pick(["Bir damla kaldı abi!","Bu sefer kesin olur.","Çok yaklaştın, bir daha!","Biraz daha az harca."]),[{label:'Bir daha dene',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
   lives--;
   try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
   if(lives>0){
@@ -393,9 +393,9 @@ function update(dt){
     const d=drops[i];let e=stepDrop(d,k,lt,wind,g),dead=false;
     if(!e&&birds.length)for(const b of birds)if(Math.abs(d.x-b.x)<16&&Math.abs(d.y-b.y)<11){e='bird';b.hit=0.4;if(Math.random()<.3)beep(1200,.08,'triangle',.06,-500);break}
     if(e==='score'){dead=true;
-      if(!result&&lv.troll&&fill>=lv.need-2){
-        if(dodgeT<=0){lv.t.x+=(d.vx>0?1:-1)*(34+Math.random()*20);lv.t.x=Math.max(300,Math.min(740,lv.t.x));dodgeT=0.5;beep(900,.12,'square',.06,600)}
-        splash(d.ex,d.ey,3);
+      if(!result&&lv.troll&&fill>=lv.need*0.8){
+        // fark ettirmeden yavaşlar: %99'a yaklaşır ama asla %100 olmaz
+        fill=Math.min(lv.need*0.995,fill+(lv.need-fill)*0.12);plipCount++;if(plipCount%2===0)beep(650+Math.random()*350,.06,'sine',.07,-150);
       }else if(!result){fill++;plipCount++;if(plipCount%2===0)beep(650+Math.random()*350,.06,'sine',.07,-150);
         if(fill>=lv.need)nextToilet()}
     }else if(e==='dead'){dead=true;splash(d.ex,d.ey,2);if(d.top!=null)addPuddle(d.x,d.top)}
@@ -486,7 +486,7 @@ function drawToilet(){
   const bx=G.x-32,by=G.tank.y-20;
   ctx.fillStyle='#000';ctx.fillRect(bx-2,by-2,68,13);ctx.fillStyle='#333a5c';ctx.fillRect(bx,by,64,9);
   ctx.fillStyle='#ffd92e';ctx.fillRect(bx,by,64*f,9);
-  txt('%'+Math.round(f*100)+(lv.queue.length||lv.done.length?`  (${lv.done.length+1}/${lv.done.length+lv.queue.length+1})`:''),G.x,by-12,13,'center','#fff');
+  txt('%'+(lv.troll?Math.min(99,Math.floor(f*100)):Math.round(f*100))+(lv.queue.length||lv.done.length?`  (${lv.done.length+1}/${lv.done.length+lv.queue.length+1})`:''),G.x,by-12,13,'center','#fff');
 }
 function drawExtras(){
   if(lv.fans)lv.fans.forEach(f=>{
