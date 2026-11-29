@@ -96,7 +96,7 @@ const LEVELS=[
  {name:"Kaykaylı Kapak",hint:"Sen kayıyorsun, kapak açılıp kapanıyor.",c:2,d:4,p:1,wind:0,bladder:130,need:22,skate:{min:70,max:220,sp:1.1},toilet:{x:600,y:GROUND,ow:20,lid:120},blocks:[]},
  {name:"Kör Portal",hint:"Karanlık + portal + kuşlar.",c:2,d:4,p:1,wind:0,bladder:140,need:22,dark:1,birds:3,toilet:{x:660,y:GROUND,ow:22},portals:[{a:{x:330,y:210},b:{x:660,y:225},r:24,drop:1}],blocks:[{x:580,y:180,w:24,h:290,t:'wall'},{x:740,y:180,w:24,h:290,t:'wall'},{x:570,y:150,w:205,h:34,t:'rock'}]},
  {name:"Usta İşi",hint:"Yay, köpek, kapak. Hepsi bir arada.",c:4,d:3,p:1,wind:0,bladder:130,need:22,dog:{x:480,y:GROUND},toilet:{x:660,y:200,ow:22,lid:120},blocks:[{x:560,y:200,w:300,h:270,t:'cliff'},{x:300,y:452,w:120,h:18,t:'bounce',k:1.2}]},
- {name:"FİNAL",hint:"Son bölüm. Rahat ol, kolay bu.",c:2,d:4,p:1,wind:0,bladder:140,need:26,troll:1,toilet:{x:520,y:GROUND},blocks:[]}
+ {name:"SONSUZLUK",hint:"Bu bölüm hiç bitmez. Kaç tuvalet doldurabilirsin?",endless:1,c:2,d:4,p:1,wind:0,bladder:130,need:10,toilet:{x:520,y:GROUND},blocks:[]}
 ];
 
 // ---------- STATE ----------
@@ -161,7 +161,7 @@ function loadLevel(i){
   lvIdx=i;const L=LEVELS[i];
   lv={...L,blocks:L.blocks.map(b=>({...b,deco:makeDeco(b)})),t:{...L.toilet},queue:(L.more||[]).map(o=>({...o})),done:[]};
   if(lv.t.mv)lv.t.off=lv.t.x-lv.t.mv.min;
-  lt=0;dogHits=0;ORIG.x=origAt(0);
+  lt=0;dogHits=0;endScore=0;ORIG.x=origAt(0);
   birds=[];for(let j=0;j<(L.birds||0);j++)birds.push({x:Math.random()*W,y:130+Math.random()*210,vx:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.3),ph:Math.random()*6});
   bladder=bladderMax=L.bladder;fill=0;drops=[];parts=[];puddles=[];leaves=[];
   peeing=false;setPee(false);result=null;resultT=0;face='normal';aim=0.75;power=0.6;spawnAcc=0;bannerT=3.2;
@@ -170,7 +170,7 @@ function loadLevel(i){
 }
 const speedOf=()=>7+lv.d*1.4, curSpeed=()=>speedOf()*(0.4+0.75*power), gravOf=()=>0.12+lv.c*0.06;
 const tsc=()=>(lv.t.ow||24)/24;
-let lt=0,dogHits=0,birds=[];
+let lt=0,dogHits=0,birds=[],endScore=0;
 function tri(v,r){if(r<=0)return 0;const m=2*r,q=((v%m)+m)%m;return q<r?q:m-q}
 function blockAt(b,time){if(!b.mv)return b;const o=b.mv.amp*Math.sin(time*b.mv.sp+(b.mv.ph||0));return{x:b.x+(b.mv.ax==='x'?o:0),y:b.y+(b.mv.ax==='y'?o:0),w:b.w,h:b.h,t:b.t}}
 function toiletAt(time){const t=lv.t;let x=t.x,y=t.y;
@@ -226,7 +226,28 @@ function solveLevel(){
   }
   return best<0?null:{a:(ba-20)/100,p:bp/50};
 }
+// Sonsuzluk: her dolan tuvaletten sonra yeni, biraz daha zor bir tuvalet üretir
+function genEndless(n){
+  const R=(a,b)=>a+Math.random()*(b-a);
+  for(let tries=0;tries<14;tries++){
+    const ow=Math.max(15,24-n*0.6),kind=Math.floor(Math.random()*Math.min(4,1+Math.floor(n/2)));
+    let t,blocks=[];
+    if(kind===0)t={x:R(380,720),y:GROUND,ow};
+    else if(kind===1){const cy=R(180,360),cx=R(520,620);blocks=[{x:cx,y:cy,w:860-cx,h:GROUND-cy,t:'cliff'}];t={x:cx+R(70,140),y:cy,ow}}
+    else if(kind===2){const py=R(200,320),px=R(390,600);blocks=[{x:px,y:py,w:130,h:22,t:'plat'}];t={x:px+65,y:py,ow}}
+    else t={x:R(420,600),y:GROUND,ow,mv:{min:380,max:720,sp:R(0.8,1.3+n*0.05)}};
+    if(n>=4&&Math.random()<.4){const wy=R(180,300);blocks.push({x:R(250,340),y:wy,w:36,h:GROUND-wy,t:'wall'})}
+    lv.blocks=blocks.map(b=>({...b,deco:makeDeco(b)}));lv.t=t;if(t.mv)t.off=t.x-t.mv.min;
+    lv.wind=(n>=6&&Math.random()<.5)?R(-0.05,0.03):0;
+    if(n>=8&&Math.random()<.35)lv.t.lid=Math.round(R(110,160));
+    lv.need=10+Math.min(n,15);
+    const sol=solveLevel();if(sol){aim=sol.a;power=sol.p;return}
+  }
+  lv.blocks=[];lv.t={x:500,y:GROUND,ow:20};lv.wind=0;lv.need=12;
+  const s2=solveLevel();if(s2){aim=s2.a;power=s2.p}
+}
 function nextToilet(){
+  if(lv.endless){endScore++;fill=0;flush();beep(880,.15,'square',.07);bladder=Math.min(bladderMax,bladder+70);genEndless(endScore);return}
   const p=toiletAt(lt);
   if(lv.queue.length){
     lv.done.push({x:p.x,y:p.y,ow:lv.t.ow});lv.t={...lv.queue.shift()};if(lv.t.mv)lv.t.off=lv.t.x-lv.t.mv.min;
@@ -242,7 +263,7 @@ function showMenu(){
   state='menu';peeing=false;setPee(false);
   const box=$('lvls');box.innerHTML='';
   LEVELS.forEach((L,i)=>{
-    const b=document.createElement('button');b.className='lb'+(i<unlocked?'':' lock');b.textContent=i+1;
+    const b=document.createElement('button');b.className='lb'+(i<unlocked?'':' lock');b.textContent=L.endless?'∞':i+1;
     if(i<unlocked)b.onclick=()=>{initAudio();lives=3;loadLevel(i)};
     box.appendChild(b);
   });
@@ -274,6 +295,10 @@ function onWin(){
 }
 function onLose(why){
   failTune();
+  if(lv.endless){let rec=0;try{rec=parseInt(localStorage.getItem('fiskiye_rekor')||'0')||0;if(endScore>rec)localStorage.setItem('fiskiye_rekor',String(endScore))}catch(e){}
+    const yeni=endScore>rec;
+    showMsg(yeni?'YENİ REKOR! 🏆':'Mesane bitti!','🚽 '+endScore,yeni?`${endScore} tuvalet doldurdun!`:`${endScore} tuvalet doldurdun. Rekorun: ${rec}`,
+      [{label:'Tekrar',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
   const failText=why==='dog'?'Köpek uyandı! Hav hav! 🐕':pick(FAIL_TXT);
   if(lv.troll){showMsg('Az kaldı! 😩','%'+Math.round(fill/lv.need*100),pick(["Bir damla kaldı abi!","Tuvalet son anda kaydı galiba...","Bu sefer kesin olur.","Çok yaklaştın, bir daha!"]),[{label:'Bir daha dene',fn:()=>loadLevel(lvIdx)},{label:'Menü',alt:1,fn:showMenu}]);return}
   lives--;
@@ -552,6 +577,8 @@ function drawHUD(){
   ctx.fillStyle='#000';ctx.fillRect(70,by-7,134,14);ctx.fillStyle='#333a5c';ctx.fillRect(72,by-5,130,10);
   ctx.fillStyle=bladder/bladderMax<.2?'#ff6b4d':'#ffe14d';ctx.fillRect(72,by-5,130*bladder/bladderMax,10);
   txt('Can: '+'❤'.repeat(lives),14,GROUND+16,15,'left','#ff8b8b');
+  if(lv.endless){let rec=0;try{rec=parseInt(localStorage.getItem('fiskiye_rekor')||'0')||0}catch(e){}
+    txt(`Tuvalet: ${endScore} / ∞`,W/2,28,24,'center','#ffe14d');txt(`Rekor: ${Math.max(rec,endScore)}`,W/2,54,14,'center','#dfe3ff')}
 
   // FIŞŞ / DUR button
   const pr=btnPress>0?3:0;
