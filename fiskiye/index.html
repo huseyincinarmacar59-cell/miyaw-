@@ -105,8 +105,7 @@ try{trollTries=parseInt(localStorage.getItem('fiskiye_deneme')||'0')||0;jokeDone
 // ---------- STATE ----------
 let state='menu',lvIdx=0,lv=null,lives=3,unlocked=1;
 try{unlocked=Math.max(1,Math.min(LEVELS.length,parseInt(localStorage.getItem('fiskiye_unlocked')||'1')||1))}catch(e){}
-const TEST_MODE=false; // test: tüm bölümler açık
-if(TEST_MODE)unlocked=LEVELS.length;
+unlocked=LEVELS.length; // bütün bölümler açık
 function saveUnlocked(){try{localStorage.setItem('fiskiye_unlocked',String(unlocked))}catch(e){}}
 
 const ORIG={x:110,y:GROUND-70};
