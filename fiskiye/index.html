@@ -32,7 +32,7 @@ p{margin:6px 0;font-size:17px;line-height:1.35;color:#dfe3ff}
 <div id="menu" class="ov on"><div class="card">
   <h1>FISKİYE</h1>
   <p>Çöp adamımızın tek derdi var: tuvaleti tutturmak! 🚽</p>
-  <p class="small">Ekranı sürükle → nişan al · <b>FIŞŞ</b> → başla / dur</p>
+  <p class="small">Sürükle: yukarı-aşağı → açı · ileri-geri → basınç · <b>FIŞŞ</b> → başla / dur</p>
   <p class="small" id="rot" style="display:none">📱↔ Telefonu yan çevirirsen daha rahat oynarsın</p>
   <button class="btn" id="play">Oyna</button>
   <div id="lvls"></div>
@@ -63,7 +63,7 @@ addEventListener('resize',resize);resize();
 
 // ---------- LEVELS ----------
 const LEVELS=[
- {name:"İlk Adım",hint:"Ekranı sürükleyip nişan al, FIŞŞ'a bas!",c:2,d:3,p:0,wind:0,bladder:700,need:100,toilet:{x:470,y:GROUND},blocks:[]},
+ {name:"İlk Adım",hint:"Sürükle: yukarı-aşağı açı, ileri-geri basınç!",c:2,d:3,p:0,wind:0,bladder:700,need:100,toilet:{x:470,y:GROUND},blocks:[]},
  {name:"Uçurum",hint:"Tuvalet yukarıda. Biraz daha dik tut.",c:1,d:3,p:1,wind:0,bladder:700,need:110,toilet:{x:640,y:330},blocks:[{x:520,y:330,w:340,h:140,t:'cliff'}]},
  {name:"Duvar",hint:"Duvarın üstünden aşırman lazım.",c:2,d:4,p:1,wind:0,bladder:700,need:110,toilet:{x:560,y:GROUND},blocks:[{x:320,y:230,w:40,h:240,t:'wall'}]},
  {name:"Rüzgarlı Gece",hint:"Rüzgar karşıdan esiyor, hesaba kat!",c:2,d:3,p:1,wind:-0.05,bladder:700,need:110,toilet:{x:600,y:GROUND},blocks:[]},
@@ -81,7 +81,7 @@ try{unlocked=Math.max(1,Math.min(LEVELS.length,parseInt(localStorage.getItem('fi
 function saveUnlocked(){try{localStorage.setItem('fiskiye_unlocked',String(unlocked))}catch(e){}}
 
 const ORIG={x:110,y:GROUND-70};
-let aim=0.75,peeing=false,bladder=0,bladderMax=1,fill=0,drops=[],parts=[],puddles=[],leaves=[];
+let aim=0.75,power=0.6,peeing=false,bladder=0,bladderMax=1,fill=0,drops=[],parts=[],puddles=[],leaves=[];
 let T=0,result=null,resultT=0,face='normal',spawnAcc=0,plipCount=0,bannerT=0,aimId=null,btnPress=0;
 
 const stars=[];for(let i=0;i<90;i++)stars.push([-250+Math.random()*1300,Math.random()*440,Math.random()*1.6+.4,Math.random()*6]);
@@ -135,10 +135,10 @@ function loadLevel(i){
   lvIdx=i;const L=LEVELS[i];
   lv={...L,blocks:L.blocks.map(b=>({...b,deco:makeDeco(b)})),t:{...L.toilet,dir:1}};
   bladder=bladderMax=L.bladder;fill=0;drops=[];parts=[];puddles=[];leaves=[];
-  peeing=false;setPee(false);result=null;resultT=0;face='normal';aim=0.75;spawnAcc=0;bannerT=3.2;
+  peeing=false;setPee(false);result=null;resultT=0;face='normal';aim=0.75;power=0.6;spawnAcc=0;bannerT=3.2;
   state='play';hideAll();
 }
-const speedOf=()=>7+lv.d*1.4, gravOf=()=>0.12+lv.c*0.06;
+const speedOf=()=>7+lv.d*1.4, curSpeed=()=>speedOf()*(0.4+0.75*power), gravOf=()=>0.12+lv.c*0.06;
 function toiletGeo(){const t=lv.t;return{cx:t.x,top:t.y-50,l:t.x-30,r:t.x+30,bottom:t.y,openL:t.x-24,openR:t.x+24,tank:{x:t.x+26,y:t.y-92,w:24,h:46}}}
 
 // ---------- UI ----------
@@ -196,6 +196,7 @@ const hit=(p,c,pad=6)=>Math.hypot(p.x-c.x,p.y-c.y)<c.r+pad;
 function setAim(p){
   let a=Math.atan2(ORIG.y-p.y,p.x-ORIG.x);
   aim=Math.max(-0.2,Math.min(1.48,a));
+  power=Math.max(0,Math.min(1,(Math.hypot(p.x-ORIG.x,p.y-ORIG.y)-30)/170));
 }
 function togglePee(){
   if(result||state!=='play')return;
@@ -220,6 +221,8 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();initAudio();togglePee()}
   if(e.code==='ArrowUp')aim=Math.min(1.48,aim+0.03);
   if(e.code==='ArrowDown')aim=Math.max(-0.2,aim-0.03);
+  if(e.code==='ArrowRight')power=Math.min(1,power+0.03);
+  if(e.code==='ArrowLeft')power=Math.max(0,power-0.03);
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){peeing=false;setPee(false)}});
 
@@ -242,7 +245,7 @@ function update(dt){
   // spawn
   if(peeing&&bladder>0){
     spawnAcc+=2.2*k;
-    const v0=speedOf(),p=lv.p;
+    const v0=curSpeed(),p=lv.p;
     while(spawnAcc>=1&&bladder>0){
       spawnAcc--;bladder--;
       const a=aim+(Math.random()-.5)*(0.02+p*0.07),v=v0+(Math.random()-.5)*(0.15+p*0.5);
@@ -373,17 +376,25 @@ function drawGuy(){
 }
 
 function drawAimGuide(){
-  if(peeing||result)return;
-  const v=speedOf(),g=gravOf();let x=ORIG.x,y=ORIG.y,vx=Math.cos(aim)*v,vy=-Math.sin(aim)*v;
-  ctx.fillStyle='rgba(255,236,120,.7)';
-  for(let i=0;i<34;i++){vy+=g;vx+=lv.wind;x+=vx;y+=vy;if(i%3===2){ctx.beginPath();ctx.arc(x,y,2.6-i*.05,0,Math.PI*2);ctx.fill()}}
+  if(result)return;
+  const len=34+power*120,ca=Math.cos(aim),sa=-Math.sin(aim);
+  const x0=ORIG.x+ca*14,y0=ORIG.y+sa*14,x1=ORIG.x+ca*len,y1=ORIG.y+sa*len;
+  const col=power<.5?lerpCol('#5ee35a','#ffe14d',power*2):lerpCol('#ffe14d','#ff4a3a',(power-.5)*2);
+  ctx.lineCap='round';ctx.globalAlpha=peeing?.55:1;
+  ctx.strokeStyle='#000';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+  ctx.strokeStyle=col;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+  const hx=x1+ca*14,hy=y1+sa*14,px=-sa,py=ca;
+  ctx.fillStyle=col;ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(x1+px*11,y1+py*11);ctx.lineTo(x1-px*11,y1-py*11);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.globalAlpha=1;
+  txt(`Basınç %${Math.round(power*100)}`,hx+ca*10+12,hy+sa*10-12,14,'left',col);
 }
 
 function drawHUD(){
   txt(`Bölüm ${lvIdx+1}/${LEVELS.length}: ${lv.name}`,14,22,17);
   txt(`Konsantrasyon: ${lv.c}`,14,48,14,'left','#dfe3ff');
   txt(`Menzil: ${lv.d}`,14,68,14,'left','#dfe3ff');
-  txt(`Basınç: ${lv.p}`,14,88,14,'left','#dfe3ff');
+  txt(`Saçılma: ${lv.p}`,14,88,14,'left','#dfe3ff');
   if(lv.wind){const n=Math.round(Math.abs(lv.wind)/0.025);txt(`Rüzgar: ${(lv.wind<0?'←':'→').repeat(Math.max(1,n))}`,14,108,14,'left','#9fe0ff')}
   const by=lv.wind?128:110;
   txt('Mesane',14,by,13,'left','#ffe14d');
